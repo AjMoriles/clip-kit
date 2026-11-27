@@ -1,0 +1,7 @@
+{
+  "_readme": "For GitHub Copilot agent mode in VS Code: copy to .vscode/mcp.json and put in the MCP server URLs from Buffer's and vidIQ's own docs (search 'Buffer MCP server' and 'vidIQ MCP'). Sign in when VS Code asks. Optional: without them the agent still makes clips, you post them by hand.",
+  "servers": {
+    "buffer": { "type": "http", "url": "PASTE_BUFFER_MCP_URL" },
+    "vidiq": { "type": "http", "url": "PASTE_VIDIQ_MCP_URL" }
+  }
+}

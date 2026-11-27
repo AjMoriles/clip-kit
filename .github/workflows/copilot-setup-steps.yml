@@ -1,0 +1,25 @@
+# Prepares the GitHub Copilot coding agent's machine with the clipping toolchain.
+# GitHub runs this job (it must be named copilot-setup-steps) before Copilot starts working.
+name: Copilot setup steps
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg cmake build-essential
+      - name: Toolchain (Whisper, face model, yt-dlp, Node deps, music)
+        run: bash scripts/setup.sh

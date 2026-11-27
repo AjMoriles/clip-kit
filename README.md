@@ -3,14 +3,28 @@
 Turns long Twitch / Kick / stream VODs into captioned vertical clips (TikTok, Reels, Shorts), adds quiet royalty-free
 background music, and schedules them through Buffer. Claude does the work. You just add videos and tap Post on paid clips.
 
+## Works with
+- **Claude Code** (reads `CLAUDE.md` → `AGENTS.md`)
+- **GitHub Copilot** (coding agent and VS Code agent mode read `.github/copilot-instructions.md` / `AGENTS.md`;
+  `.github/workflows/copilot-setup-steps.yml` installs the toolchain on Copilot's machine)
+- Any other agent that reads `AGENTS.md`
+
 ## What you need
-- **A Claude plan that includes Claude Code** (Pro or Max), or an Anthropic API key with credits.
-  Free Claude accounts can't run Claude Code, so a free account can't use this kit.
+- **An AI agent that can run commands:** Claude Code (Claude Pro/Max or an API key) **or** GitHub Copilot
+  (Copilot Free works in VS Code agent mode with a monthly limit; the Copilot coding agent on github.com needs a paid
+  Copilot plan). A plain chat window that can't run commands won't work.
 - **A GitHub account** (to copy this repo).
 - Optional, for posting: a **Buffer** account with your TikTok / Instagram / YouTube connected, and a free **vidIQ**
   account (used to host video files so Buffer can post them). Connect both in Claude under Settings → Connectors.
 
-## Setup (about 10 minutes)
+## Setup with GitHub Copilot
+1. **Use this template** to get your own copy, then open it in VS Code (or a Codespace) with the Copilot extension.
+2. Switch Copilot Chat to **Agent** mode and say **"Set this up for me."** It follows `AGENTS.md`.
+3. For auto-posting, copy `.vscode/mcp.example.json` to `.vscode/mcp.json` and add the Buffer + vidIQ MCP URLs.
+4. Coding agent on github.com: assign it an issue like "Clip the video in inbox/stream.mp4"; the setup workflow
+   installs FFmpeg/Whisper first. Add the MCP servers in the repo's Settings → Copilot → Coding agent.
+
+## Setup with Claude Code (about 10 minutes)
 1. Click **Use this template** (or **Fork**) on this page to get your own copy.
 2. Open Claude Code on the web (claude.ai/code), connect your GitHub, and start a session on your copy.
 3. Tell Claude: **"Set this up for me."** It runs `npm run setup` (installs FFmpeg, Whisper, fonts and the music) and

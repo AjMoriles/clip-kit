@@ -10,3 +10,4 @@ config/accounts.json
 __pycache__/
 *.log
 !*/.gitkeep
+.vscode/mcp.json
