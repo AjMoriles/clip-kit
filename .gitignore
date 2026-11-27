@@ -1,0 +1,12 @@
+node_modules/
+inbox/*
+work/*
+exports/*
+previews/
+stories/
+assets/music/popular/*.mp3
+assets/music/used.json*
+config/accounts.json
+__pycache__/
+*.log
+!*/.gitkeep
